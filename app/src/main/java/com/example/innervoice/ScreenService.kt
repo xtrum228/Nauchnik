@@ -46,7 +46,7 @@ import java.util.concurrent.TimeUnit
 class ScreenService : Service(), TextToSpeech.OnInitListener {
 
     companion object {
-        const val MODEL = "gemini-2.5-flash"      // можно сменить на другую модель с vision
+        const val MODEL = "gemini-3.6-flash"      // можно сменить на другую модель с vision
         const val INTERVAL_SEC = 6L               // как часто проверять экран
         const val CROP_TOP = 0.35f                // верх экрана (где окно ИИ) не отправляем модели
         const val SYSTEM = "Ты — внутренний голос пользователя. Ты видишь скриншот его телефона. " +
@@ -388,8 +388,7 @@ class ScreenService : Service(), TextToSpeech.OnInitListener {
             .put(
                 "generationConfig",
                 JSONObject()
-                    .put("maxOutputTokens", 300)
-                    .put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+                    .put("maxOutputTokens", 1024)
             )
 
         val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$MODEL:generateContent")
